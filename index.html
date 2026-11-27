@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14110e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Sole y Fede">
+  <meta name="description" content="Timeline de servicio — Casamiento Sole y Fede, txapeldun.">
+  <title>Sole y Fede · Timeline de servicio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="toasts" aria-live="polite"></div>
+
+  <div id="demo-banner" hidden>Modo demo — el reloj no es el real</div>
+
+  <header class="site-header">
+    <div class="header-row">
+      <div class="venue" id="evt-venue">txapeldun</div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary" id="btn-alerts">Activar alertas</button>
+        <button type="button" class="btn btn-ghost" id="btn-demo">Modo demo</button>
+      </div>
+    </div>
+    <h1 id="evt-title">Casamiento Sole y Fede</h1>
+    <p id="evt-meta"></p>
+    <div class="clock-wrap">
+      <div id="live-clock">--:--:--</div>
+      <div class="clock-caption">Hora del servicio</div>
+    </div>
+  </header>
+
+  <div id="demo-bar" hidden>
+    <div class="demo-row">
+      <span>Simular hora: <strong id="demo-time">19:00</strong></span>
+      <button type="button" class="btn" id="demo-play">Reproducir</button>
+      <select id="demo-speed" aria-label="Velocidad de reproducción">
+        <option value="30">x30</option>
+        <option value="60" selected>x60</option>
+        <option value="120">x120</option>
+        <option value="300">x300</option>
+      </select>
+      <button type="button" class="btn" id="demo-test-alert">Probar alerta</button>
+      <button type="button" class="btn btn-ghost" id="demo-close">Salir del demo</button>
+    </div>
+    <input id="demo-slider" type="range" min="1080" max="1470" value="1140" aria-label="Arrastrá para cambiar la hora simulada">
+    <div class="chips" id="demo-jumps"></div>
+  </div>
+
+  <main>
+    <div id="now-cards"></div>
+
+    <section aria-label="Línea de tiempo">
+      <div class="section-title">Línea de tiempo · 19:00 a 00:00</div>
+      <div class="gantt-wrap">
+        <div id="gantt-hours"></div>
+        <div class="gantt-frame">
+          <div id="gantt-track"></div>
+          <div id="gantt-needle" class="is-hidden">
+            <span id="gantt-needle-label">19:00</span>
+          </div>
+        </div>
+        <ul id="gantt-legend"></ul>
+      </div>
+    </section>
+
+    <div id="current-checks"></div>
+
+    <section aria-label="Labores por hora">
+      <div class="section-title">Labores por hora</div>
+      <div id="hour-list"></div>
+    </section>
+
+    <div class="info-grid">
+      <section class="card" aria-label="Bebidas">
+        <div class="section-title" style="margin-bottom:4px">Durante todo el servicio</div>
+        <h3>Bebidas</h3>
+        <ul id="drinks-list"></ul>
+      </section>
+      <section class="card" aria-label="Datos del evento">
+        <h3>Datos del evento</h3>
+        <dl class="facts">
+          <dt>Mesa</dt>
+          <dd id="info-mesa"></dd>
+          <dt>Armado</dt>
+          <dd id="info-armado"></dd>
+          <dt>Restricción</dt>
+          <dd id="info-restr"></dd>
+          <dt>Menú</dt>
+          <dd id="info-precio"></dd>
+        </dl>
+      </section>
+    </div>
+
+    <p class="footnote">Para cambiar horarios o tareas, editá <code>data.js</code>. Las tareas tachadas se guardan en este dispositivo.</p>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="timeline.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
